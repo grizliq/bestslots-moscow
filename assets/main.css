@@ -148,3 +148,7 @@ dialog{background:#201c31;color:white;border:1px solid #fff2;padding:26px;border
 @media(min-width:741px) and (max-width:980px){.hero .lead p{font-size:.95rem}}
 @media(min-width:561px) and (max-width:740px){.poster{height:60%}}
 @media(max-width:560px){.poster{height:62%}.card .tile-title .game-logo{height:2.55em}}
+
+#consent{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);z-index:16;border-radius:20px;box-shadow:0 12px 40px #09071d88;background:var(--panel);display:flex;align-items:center;width:min(890px,94%);padding:16px;gap:12px;border:1px solid var(--border);font-size:.875rem}
+#consent button{background:#39314d;color:white;font-weight:550;padding:12px 16px;border-radius:20px}#consent a,#show-metrics{color:var(--lav);text-decoration:underline}#show-metrics{font-size:.85rem;padding:10px 0}
+@media(max-width:720px){#consent{flex-wrap:wrap;bottom:5px;font-size:.81rem}#consent button{flex:1}}
