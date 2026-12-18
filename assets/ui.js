@@ -36,7 +36,7 @@ function saved(){
  all('[data-remove]').forEach(x=>x.onclick=()=>{fav.delete(+x.dataset.remove);sync();saved()})
 }
 function compare(ids=[...cmp],preview=false){
- if(!ids.length)return open('Сравнение игр','<p>Добавьте до трёх игр с помощью кнопки с тремя столбцами под обложкой.</p><a class="yellow" style="margin-top:18px" href="index.html#catalog">В каталог</a>')
+ if(!ids.length)return open('Сравнение игр','<p>Добавьте до трёх игр с помощью кнопки с тремя столбцами под обложкой.</p><a class="yellow" style="margin-top:18px" href="./#catalog">В каталог</a>')
  let html='<table class="comparison" style="--num:'+ids.length+'"><thead><tr><th>Игра</th>'+ids.map(i=>'<th><a href="'+link(i)+'"><img src="assets/'+games[i].art+'" alt="">'+games[i].name+'</a>'+(!preview&&cmp.has(i)?'<button data-drop="'+i+'">Убрать</button>':'')+'</th>').join('')+'</tr></thead><tbody>'
  for(let [name,key] of [['Студия','studio'],['RTP','rtp'],['Поле','field'],['Расчёт','kind'],['Волатильность','vol'],['Особенности','tags']])html+='<tr><td>'+name+'</td>'+ids.map(i=>'<td>'+(key==='rtp'?pc(games[i]):key==='tags'?games[i].tags.join(', '):games[i][key])+'</td>').join('')+'</tr>'
  open('Сравнение игр',html+'</tbody></table><p>'+(ids.length===1?'Для сравнения добавьте ещё одну игру.':'Значения RTP могут различаться между версиями.')+'</p>')
@@ -174,3 +174,12 @@ if($('#catalog')){
  apply()
 }
 
+
+
+// Local archive previews have no web server to resolve directory indexes.
+if(location.protocol==='file:'){
+ const localIndex=a=>{if(a.protocol==='file:' && a.pathname.endsWith('/')) a.pathname+='index.html'}
+ all('a[href]').forEach(localIndex)
+ const dialog=document.querySelector('dialog:not(#age-gate)')
+ if(dialog)new MutationObserver(()=>dialog.querySelectorAll('a[href]').forEach(localIndex)).observe(dialog,{childList:true,subtree:true})
+}
