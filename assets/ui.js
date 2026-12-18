@@ -151,7 +151,7 @@ if($('#catalog')){
   let cards=all('.cards .card')
   result=games.map((_,i)=>i).filter(i=>{
    let g=games[i]
-   let ok=(!studio||g.studio===studio)&&(!vol||g.vol===vol)&&g.rtp>=min&&(tag==='Все игры'||g.tags.includes(tag))&&[g.name,g.studio,g.kind,...g.tags].join(' ').toLowerCase().includes(q)
+   let ok=(!studio||g.studio===studio)&&(!vol||g.vol===vol)&&g.rtp>=min&&(tag==='Все игры'||g.tags.includes(tag))&&[g.name,g.alias||'',g.studio,g.studio==='Pragmatic Play'?'Прагматик Плей':'',g.kind,...g.tags].join(' ').toLowerCase().includes(q)
    cards[i].hidden=!ok
    return ok
   })
@@ -169,7 +169,7 @@ if($('#catalog')){
  $('#showAll').onclick=()=>{
   let btn=$('#showAll'),expand=btn.getAttribute('aria-expanded')!=='true'
   all('#rating tbody tr').slice(5).forEach(x=>x.hidden=!expand)
-  btn.setAttribute('aria-expanded',String(expand));btn.firstChild.textContent=expand?'Свернуть ':'Все 12 игр '
+  btn.setAttribute('aria-expanded',String(expand));btn.firstChild.textContent=expand?'Свернуть ':'Все '+games.length+' игр '
  }
  apply()
 }
